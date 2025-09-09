@@ -1,0 +1,739 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0a1a3f;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* === PANTALLA DE INICIO === */
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: #0d214b;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+/* === PANTALLAS DE REGISTRO Y LOGIN === */
+.registration-card {
+    background-color: #0a1a3f;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.registration-form {
+    text-align: left;
+    margin: 20px 0;
+}
+
+.registration-form .form-group {
+    margin-bottom: 20px;
+}
+
+.registration-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.registration-form input[type="text"],
+.registration-form input[type="email"],
+.registration-form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background-color: #1e3a7e;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.registration-form input:focus {
+    border-color: #007aff;
+    box-shadow: 0 0 10px rgba(0, 122, 255, 0.3);
+}
+
+.register-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.register-btn:hover {
+    background-color: #218838;
+}
+
+.login-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.login-link a {
+    color: #007aff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+#welcome-player {
+    color: #007aff;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.subtitle {
+    color: #a0a0a0;
+    margin-bottom: 30px;
+}
+
+.game-card {
+    background-color: #0a1a3f;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.game-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.feature-icon {
+    font-size: 1.2rem;
+}
+
+.launch-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #ff6b4e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.launch-btn:hover {
+    background-color: #ff523b;
+}
+
+.instructions {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: #a0a0a0;
+    text-align: left;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* === ÁREA DEL JUEGO === */
+.game-container {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: #0d214b;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+#game-title {
+    font-size: 1.8rem;
+    text-align: center;
+    color: #fff;
+}
+
+.setup-screen {
+    background-color: #0a1a3f;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 1rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #1e3a7e;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    margin-top: 8px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    accent-color: #ff6b9d;
+}
+
+#difficulty {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #1e3a7e;
+    color: white;
+    border: none;
+}
+
+.start-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #007aff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.board {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.status {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.cell {
+    width: 100%;
+    aspect-ratio: 1;
+    background-color: #0a1a3f;
+    border: 2px solid #333;
+    border-radius: 8px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #007aff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cell:hover {
+    background-color: #1a2e5f;
+}
+
+.cell.win {
+    background-color: #007aff33;
+    border-color: #007aff;
+}
+
+.stats {
+    font-size: 1rem;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-reset, .btn-home {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-reset {
+    background-color: #333;
+    color: white;
+}
+
+.btn-home {
+    background-color: #555;
+    color: white;
+}
+
+/* === ESTILOS PARA JUEGO EN LÍNEA === */
+.online-info {
+    background-color: #1a2e5f;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.online-info h4 {
+    color: #007aff;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.online-info p {
+    color: #ccc;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.online-info .features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.online-info .feature {
+    background-color: #0a1a3f;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    color: #4CAF50;
+}
+
+/* === MODAL DE COMPARTIR ENLACE === */
+.share-link-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.share-link {
+    background-color: #0d214b;
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.share-link h3 {
+    color: #4CAF50;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.share-link p {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.link-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#share-link-input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background-color: #1e3a7e;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.copy-btn {
+    padding: 12px 20px;
+    background-color: #007aff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.copy-btn:hover {
+    background-color: #0056b3;
+}
+
+.waiting-text {
+    color: #ffa500;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+/* === MEJORAS RESPONSIVAS === */
+@media (max-width: 480px) {
+    .container, .game-container {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    .radio-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .link-container {
+        flex-direction: column;
+    }
+    
+    .share-link {
+        margin: 20px;
+        padding: 20px;
+    }
+}
+
+/* === ANIMACIONES === */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.cell:hover {
+    animation: pulse 0.3s ease;
+}
+
+.launch-btn:hover, .start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* === ESTADOS DE JUEGO === */
+.cell:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.cell.win {
+    animation: pulse 0.5s ease;
+    box-shadow: 0 0 20px rgba(0, 122, 255, 0.5);
+}
+
+/* === INDICADORES DE TURNO === */
+.status {
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* === MEJORAS EN FORMULARIOS === */
+input[type="text"]:focus {
+    border: 2px solid #007aff;
+    box-shadow: 0 0 10px rgba(0, 122, 255, 0.3);
+}
+
+select:focus {
+    border: 2px solid #007aff;
+    box-shadow: 0 0 10px rgba(0, 122, 255, 0.3);
+}
+
+/* === ESTILOS DE FIREBASE === */
+
+/* Mensajes de estado */
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.message.success {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    opacity: 1;
+}
+
+.message.error {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    opacity: 1;
+}
+
+/* Estadísticas del usuario */
+.user-stats-card {
+    background-color: #0a1a3f;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-stats-card h3 {
+    color: #007aff;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #ccc;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #007aff;
+}
+
+/* Tabla de líderes */
+.leaderboard-card {
+    background-color: #0a1a3f;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.leaderboard-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.tab-btn.active {
+    background-color: rgba(0, 122, 255, 0.2);
+    color: #007aff;
+    border-color: rgba(0, 122, 255, 0.3);
+}
+
+.tab-btn:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+}
+
+.leaderboard-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.leaderboard-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.leaderboard-item.top-three {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 193, 7, 0.1) 100%);
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.rank {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-right: 15px;
+    min-width: 2rem;
+    text-align: center;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    color: #e0e0e0;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.player-stats {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.player-stats .stat {
+    color: #ccc;
+    font-size: 0.8rem;
+}
+
+.loading, .error, .no-data {
+    text-align: center;
+    padding: 30px;
+    color: #ccc;
+    font-style: italic;
+}
+
+.error {
+    color: #dc3545;
+}
+
+/* Responsive para elementos de Firebase */
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .leaderboard-tabs {
+        flex-direction: column;
+    }
+    
+    .player-stats {
+        flex-direction: column;
+        gap: 5px;
+    }
+}

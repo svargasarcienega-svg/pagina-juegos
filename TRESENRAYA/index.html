@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tres en Raya - Panel de Inicio</title>
+    <meta name="description" content="Panel de inicio para el juego Tres en Raya">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🎮</text></svg>">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Pantalla de Registro -->
+    <div id="registration-screen" class="container">
+        <header>
+            <h1>🎮 Tres en Raya</h1>
+            <p class="subtitle">Regístrate para comenzar a jugar</p>
+        </header>
+
+        <main>
+            <div class="registration-card">
+                <div class="game-icon">❌⭕</div>
+                <h2>Registro de Jugador</h2>
+                <p>Ingresa tus datos para comenzar a jugar y guardar tus estadísticas.</p>
+                
+                <form id="player-registration-form" class="registration-form">
+                    <div class="form-group">
+                        <label for="player-name-reg">Nombre del Jugador:</label>
+                        <input type="text" id="player-name-reg" placeholder="Ingresa tu nombre completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="player-email">Correo Electrónico:</label>
+                        <input type="email" id="player-email" placeholder="tu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="player-password">Contraseña:</label>
+                        <input type="password" id="player-password" placeholder="Mínimo 6 caracteres" required>
+                    </div>
+
+                    <button type="submit" class="register-btn">
+                        <span class="btn-icon">📝</span>
+                        <span class="btn-text">Registrarse y Jugar</span>
+                    </button>
+                </form>
+
+                <div id="registration-message" class="message"></div>
+
+                <div class="login-link">
+                    <p>¿Ya tienes cuenta? <a href="#" id="show-login">Iniciar Sesión</a></p>
+                </div>
+
+                <button id="go-to-panel" class="launch-btn" style="background-color: #6c757d; margin-top: 15px;">
+                    <span class="btn-icon">🏠</span>
+                    <span class="btn-text">Volver al Panel</span>
+                </button>
+                
+                <button id="test-panel" class="launch-btn" style="background-color: #28a745; margin-top: 10px;">
+                    <span class="btn-icon">🔧</span>
+                    <span class="btn-text">Test Panel</span>
+                </button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Desarrollado con ❤️ | Registra tu cuenta para comenzar</p>
+        </footer>
+    </div>
+
+    <!-- Pantalla de Login -->
+    <div id="login-screen" class="container" hidden>
+        <header>
+            <h1>🎮 Tres en Raya</h1>
+            <p class="subtitle">Inicia sesión para continuar jugando</p>
+        </header>
+
+        <main>
+            <div class="registration-card">
+                <div class="game-icon">❌⭕</div>
+                <h2>Iniciar Sesión</h2>
+                <p>Ingresa tus credenciales para acceder a tu cuenta.</p>
+                
+                <form id="player-login-form" class="registration-form">
+                    <div class="form-group">
+                        <label for="login-email">Correo Electrónico:</label>
+                        <input type="email" id="login-email" placeholder="tu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Contraseña:</label>
+                        <input type="password" id="login-password" placeholder="Tu contraseña" required>
+                    </div>
+
+                    <button type="submit" class="register-btn">
+                        <span class="btn-icon">🔑</span>
+                        <span class="btn-text">Iniciar Sesión</span>
+                    </button>
+                </form>
+
+                <div id="login-message" class="message"></div>
+
+                <div class="login-link">
+                    <p>¿No tienes cuenta? <a href="#" id="show-registration">Registrarse</a></p>
+                </div>
+
+                <button id="go-to-panel-login" class="launch-btn" style="background-color: #6c757d; margin-top: 15px;">
+                    <span class="btn-icon">🏠</span>
+                    <span class="btn-text">Volver al Panel</span>
+                </button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Desarrollado con ❤️ | Inicia sesión para continuar</p>
+        </footer>
+    </div>
+
+    <!-- Pantalla de Inicio del Juego -->
+    <div id="catalog" class="container" hidden>
+        <header>
+            <h1>🎮 Tres en Raya</h1>
+            <p class="subtitle">¡Bienvenido, <span id="welcome-player">Jugador</span>!</p>
+        </header>
+
+        <main>
+            <!-- Estadísticas del Usuario -->
+            <div class="user-stats-card">
+                <h3>📊 Mis Estadísticas</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-icon">🎮</span>
+                        <span class="stat-label">Partidas Jugadas</span>
+                        <span class="stat-value" id="games-played">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-label">Victorias</span>
+                        <span class="stat-value" id="games-won">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">📈</span>
+                        <span class="stat-label">Porcentaje</span>
+                        <span class="stat-value" id="win-percentage">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">❌⭕</div>
+                <h2>Tres en Raya</h2>
+                <p>Juega contra la CPU en 3 niveles de dificultad o contra un amigo.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">🧠</span>
+                        <span>IA Inteligente</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🎚️</span>
+                        <span>3 Niveles</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📊</span>
+                        <span>Estadísticas</span>
+                    </div>
+                </div>
+
+                <button id="launch-game" class="launch-btn">
+                    <span class="btn-icon">▶️</span>
+                    <span class="btn-text">Iniciar Juego</span>
+                </button>
+
+                <button id="leaderboard-btn" class="launch-btn" style="background-color: #ffc107; margin-top: 10px;">
+                    <span class="btn-icon">🏆</span>
+                    <span class="btn-text">Tabla de Líderes</span>
+                </button>
+
+                <button id="logout-btn" class="launch-btn" style="background-color: #dc3545; margin-top: 10px;">
+                    <span class="btn-icon">🚪</span>
+                    <span class="btn-text">Cerrar Sesión</span>
+                </button>
+
+                <button id="go-to-panel" class="launch-btn" style="background-color: #6c757d; margin-top: 10px;">
+                    <span class="btn-icon">🏠</span>
+                    <span class="btn-text">Volver al Panel</span>
+                </button>
+
+                <div class="instructions">
+                    <p><strong>Características:</strong> Juego en línea, estadísticas guardadas, múltiples modos</p>
+                    <p>Todas tus partidas se guardan automáticamente en la nube.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Desarrollado con ❤️ | Haz clic en "Iniciar Juego" para comenzar</p>
+        </footer>
+    </div>
+
+    <!-- Área del Juego (oculta al inicio) -->
+    <div id="game-area" class="game-container" hidden>
+        <header>
+            <button id="back" class="back-btn">← Volver</button>
+            <button id="back-to-panel" class="back-btn" style="margin-left: 10px;">🏠 Panel</button>
+            <h1 id="game-title">Tres en Raya</h1>
+        </header>
+
+        <!-- Pantalla de Configuración -->
+        <div id="setup-screen" class="setup-screen">
+            <form id="setup-form" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="player-name">Nombre del Jugador:</label>
+                    <input type="text" id="player-name" placeholder="Ingresa tu nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tu símbolo:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="symbol" value="X" checked> X</label>
+                        <label><input type="radio" name="symbol" value="O"> O</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Modo de juego:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="mode" value="cpu" checked> 🖥️ vs CPU</label>
+                        <label><input type="radio" name="mode" value="2p"> 👥 2 Jugadores</label>
+                        <label><input type="radio" name="mode" value="online"> 🌐 Juego en Línea</label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="difficulty-group">
+                    <label>Dificultad:</label>
+                    <select id="difficulty">
+                        <option value="easy">🟢 Principiante</option>
+                        <option value="medium">🟡 Intermedio</option>
+                        <option value="hard">🔴 Avanzado</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="online-group" style="display: none;">
+                    <div class="online-info">
+                        <h4>🌐 Juego en Línea</h4>
+                        <p>Se creará un enlace que podrás compartir con tu amigo para jugar juntos en tiempo real.</p>
+                        <div class="features">
+                            <span class="feature">✅ Tiempo real</span>
+                            <span class="feature">✅ Enlace compartible</span>
+                            <span class="feature">✅ Estadísticas guardadas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="start-game-btn" class="start-btn">Iniciar Juego</button>
+            </form>
+        </div>
+
+        <!-- Tablero del Juego -->
+        <div id="game-tres-en-raya" class="board" hidden>
+            <div class="status" id="status">Tu turno (X)</div>
+            <div class="grid">
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+            </div>
+            <div class="stats" id="stats">Estadísticas: 0V | 0E | 0D</div>
+            <div class="game-controls">
+                <button id="reset" class="btn-reset">Reiniciar</button>
+                <button id="home" class="btn-home">Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de Tabla de Líderes -->
+    <div id="leaderboard-screen" class="container" hidden>
+        <header>
+            <h1>🏆 Tabla de Líderes</h1>
+            <p class="subtitle">Los mejores jugadores de Tres en Raya</p>
+        </header>
+
+        <main>
+            <div class="leaderboard-card">
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" data-tab="wins">Más Victorias</button>
+                    <button class="tab-btn" data-tab="games">Más Partidas</button>
+                    <button class="tab-btn" data-tab="percentage">Mejor Porcentaje</button>
+                </div>
+                
+                <div id="leaderboard-list" class="leaderboard-list">
+                    <!-- Los datos se cargarán dinámicamente -->
+                </div>
+
+                <button id="close-leaderboard" class="launch-btn" style="background-color: #6c757d; margin-top: 20px;">
+                    <span class="btn-icon">🔙</span>
+                    <span class="btn-text">Volver al Juego</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Configuration -->
+    <script>
+        // Configuración de Firebase con tus datos
+        const firebaseConfig = {
+            apiKey: "AlzaSyDWYxj1ak1VwwOsORfZzAyvM8_JoEGaT9U",
+            projectId: "ajedrez-7aca9",
+            projectNumber: "651877724845",
+            appId: "1:651877724845:web:tu-app-id"
+        };
+
+        // Inicializar Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        
+        console.log("✅ Firebase inicializado correctamente para Tres en Raya");
+    </script>
+
+    <!-- Juego -->
+    <script src="game.js"></script>
+</body>
+</html>
